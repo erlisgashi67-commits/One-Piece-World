@@ -33,14 +33,49 @@
 
 > **Live demo:** _add your Vercel URL here once deployed_ — e.g. `https://one-piece-world.vercel.app`
 
+### 📸 In Action
+
+Real screenshots from the running app (dark mode, 1600px desktop):
+
+<p align="center">
+  <img src="./public/screenshots/hero.png" alt="One Piece World hero — animated title, call-to-action buttons, and live stats strip" width="100%" />
+</p>
+<p align="center"><sub>⬆️ The hero — gold &amp; ocean gradient title, voyage CTAs, and a live stats strip (characters, islands, Devil Fruits, arcs).</sub></p>
+
+<table>
+  <tr>
+    <td width="50%" align="center"><b>🗺️ Interactive Grand Line Map</b></td>
+    <td width="50%" align="center"><b>🕸️ Character Relationship Network</b></td>
+  </tr>
+  <tr>
+    <td width="50%" align="center"><img src="./public/screenshots/grand-line-map.png" alt="Interactive Grand Line map with 24 islands connected by a dashed ocean route, Red Line bands, and a saga legend" width="100%" /></td>
+    <td width="50%" align="center"><img src="./public/screenshots/character-network.png" alt="Character relationship network graph with Luffy at the center and colored nodes for each affiliation connected by curved edges" width="100%" /></td>
+  </tr>
+  <tr>
+    <td width="50%" align="center"><sub>Pan, zoom &amp; tap 24 islands from Loguetown to Laugh Tale.</sub></td>
+    <td width="50%" align="center"><sub>Hover to highlight bonds, click any node for a dossier.</sub></td>
+  </tr>
+  <tr>
+    <td width="50%" align="center"><b>📈 Bounty Progression Charts</b></td>
+    <td width="50%" align="center"><b>🍎 Devil Fruit Encyclopedia</b></td>
+  </tr>
+  <tr>
+    <td width="50%" align="center"><img src="./public/screenshots/bounty-progression.png" alt="Animated bounty progression line chart and current-bounties bar chart with character toggle chips and an arc scrubber slider" width="100%" /></td>
+    <td width="50%" align="center"><img src="./public/screenshots/devil-fruits.png" alt="Grid of Devil Fruit flip-cards with type-colored fruit icons, search input, and type filter chips" width="100%" /></td>
+  </tr>
+  <tr>
+    <td width="50%" align="center"><sub>Toggle crew, switch linear/log, scrub through 8 arcs.</sub></td>
+    <td width="50%" align="center"><sub>Search &amp; filter 25 fruits; flip cards for the lore.</sub></td>
+  </tr>
+</table>
+
 ### 📹 Demo GIFs &amp; Videos
 
-Drop your recordings in `public/demos/` and reference them here:
+Want to add motion? Drop recordings in `public/demos/` and reference them here:
 
 | Grand Line Map | Character Network | Bounty Progression | Devil Fruits |
 | :---: | :---: | :---: | :---: |
 | _`public/demos/grand-line.gif`_ | _`public/demos/network.gif`_ | _`public/demos/bounties.gif`_ | _`public/demos/devil-fruits.gif`_ |
-| Pan, zoom &amp; tap islands | Trace alliances &amp; rivalries | Bounties across 8 arcs | Search &amp; flip cards |
 
 > 💡 **Tip:** record with [ScreenStudio](https://www.screen.studio/), [OBS](https://obsproject.com/), or `ffmpeg`, export as `.gif` / `.mp4`, and embed with `![alt](./public/demos/your-file.gif)`.
 
