@@ -50,5 +50,13 @@ test
 prompt
 
 server.log
+
 # Skills directory
 /skills/
+
+# One Piece World — project-specific
+verify-*.png
+*.mp4
+*.webm
+public/demos/*.gif
+# (keep public/demos/ tracked if it has a .gitkeep; ignore large demo media)
