@@ -1,16 +1,67 @@
 "use client";
 
 import * as React from "react";
+import dynamic from "next/dynamic";
 import { Navbar } from "@/components/op/navbar";
 import { Footer } from "@/components/op/footer";
 import { Hero } from "@/components/op/hero";
 import { OpSection } from "@/components/op/op-section";
 import { SectionHeading } from "@/components/op/section-heading";
-import { GrandLineMap } from "@/components/op/grand-line-map";
-import { CharacterNetwork } from "@/components/op/character-network";
-import { BountyProgression } from "@/components/op/bounty-progression";
-import { DevilFruitEncyclopedia } from "@/components/op/devil-fruit-encyclopedia";
+import { DenDenMushiLoader } from "@/components/op/den-den-mushi-loader";
 import { Compass, Network, TrendingUp, Apple } from "lucide-react";
+
+/**
+ * The four feature sections are interactive client-side visualisations built
+ * with Framer Motion + computed SVG transforms. They are loaded with
+ * `ssr: false` so they NEVER render on the server — this prevents
+ * hydration mismatches caused by:
+ *   - Framer Motion's `motion.*` components emitting full-precision float
+ *     transforms on the client that differ from the server-serialised values.
+ *   - Recharts measuring the DOM (client-only) to size its SVG.
+ *   - CSS `transform-style: preserve-3d` flip cards needing a real DOM.
+ * These components have no SEO content, so client-only rendering is the
+ * correct architecture. A themed Den Den Mushi loader shows until each mounts.
+ */
+const GrandLineMap = dynamic(
+  () => import("@/components/op/grand-line-map").then((m) => m.GrandLineMap),
+  {
+    ssr: false,
+    loading: () => <FeatureFallback label="Charting the Grand Line…" />,
+  }
+);
+const CharacterNetwork = dynamic(
+  () => import("@/components/op/character-network").then((m) => m.CharacterNetwork),
+  {
+    ssr: false,
+    loading: () => <FeatureFallback label="Tracing the bonds…" />,
+  }
+);
+const BountyProgression = dynamic(
+  () => import("@/components/op/bounty-progression").then((m) => m.BountyProgression),
+  {
+    ssr: false,
+    loading: () => <FeatureFallback label="Tallying the bounties…" />,
+  }
+);
+const DevilFruitEncyclopedia = dynamic(
+  () =>
+    import("@/components/op/devil-fruit-encyclopedia").then(
+      (m) => m.DevilFruitEncyclopedia
+    ),
+  {
+    ssr: false,
+    loading: () => <FeatureFallback label="Cataloguing Devil Fruits…" />,
+  }
+);
+
+/** Themed loading placeholder shown while each dynamic section mounts. */
+function FeatureFallback({ label }: { label: string }) {
+  return (
+    <div className="section-card grid min-h-[420px] place-items-center">
+      <DenDenMushiLoader label={label} />
+    </div>
+  );
+}
 
 export default function Home() {
   return (
