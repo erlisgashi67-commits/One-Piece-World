@@ -1,0 +1,1004 @@
+     1→/**
+     2→ * One Piece World — Canonical dataset
+     3→ * ------------------------------------
+     4→ * Hand-curated, high-quality data for the One Piece universe.
+     5→ * Bounties, affiliations and Devil Fruits reflect the post-Wano / Egghead era.
+     6→ * Sources: One Piece manga canon (up to Egghead arc).
+     7→ *
+     8→ * NOTE: Bounties use raw integers (Berries). 1,000,000,000 = 1 billion Berries.
+     9→ */
+    10→
+    11→export type Affiliation =
+    12→  | "Straw Hat Pirates"
+    13→  | "Yonko"
+    14→  | "Former Yonko"
+    15→  | "Warlord"
+    16→  | "Marine"
+    17→  | "Revolutionary Army"
+    18→  | "Worst Generation"
+    19→  | "Royal / Ally"
+    20→  | "Antagonist";
+    21→
+    22→export type DevilFruitType = "Paramecia" | "Logia" | "Zoan" | "Mythical Zoan" | "Ancient Zoan";
+    23→
+    24→export interface Character {
+    25→  id: string;
+    26→  name: string;
+    27→  epithet: string;
+    28→  affiliation: Affiliation;
+    29→  bounty: number; // in Berries; 0 means none / unknown
+    30→  devilFruit?: string; // devil fruit id, optional
+    31→  role: string;
+    32→  firstSaga: string;
+    33→  description: string;
+    34→}
+    35→
+    36→export interface DevilFruit {
+    37→  id: string;
+    38→  name: string;
+    39→  romaji: string;
+    40→  english: string;
+    41→  type: DevilFruitType;
+    42→  user: string; // character id
+    43→  description: string;
+    44→}
+    45→
+    46→export interface Island {
+    47→  id: string;
+    48→  name: string;
+    49→  saga: string;
+    50→  x: number; // 0-100 map position (horizontal progress along Grand Line)
+    51→  y: number; // 0-100 map position (vertical band)
+    52→  description: string;
+    53→  canonical: string; // canonical event
+    54→  log: string; // log pose note
+    55→}
+    56→
+    57→export interface BountyPoint {
+    58→  arc: string;
+    59→  bounty: number;
+    60→}
+    61→
+    62→export interface BountySeries {
+    63→  characterId: string;
+    64→  name: string;
+    65→  color: string;
+    66→  points: BountyPoint[];
+    67→}
+    68→
+    69→export interface NetworkNode {
+    70→  id: string;
+    71→  label: string;
+    72→  group: Affiliation;
+    73→  bounty: number;
+    74→}
+    75→
+    76→export interface NetworkEdge {
+    77→  source: string;
+    78→  target: string;
+    79→  relation: "crew" | "family" | "alliance" | "rival" | "mentor" | "enemy" | "love";
+    80→}
+    81→
+    82→/* ------------------------------------------------------------------ */
+    83→/* CHARACTERS                                                          */
+    84→/* ------------------------------------------------------------------ */
+    85→
+    86→export const characters: Character[] = [
+    87→  // --- Straw Hat Pirates ---
+    88→  {
+    89→    id: "luffy",
+    90→    name: "Monkey D. Luffy",
+    91→    epithet: "Straw Hat",
+    92→    affiliation: "Straw Hat Pirates",
+    93→    bounty: 3_000_000_000,
+    94→    devilFruit: "gomu-gomu",
+    95→    role: "Captain",
+    96→    firstSaga: "East Blue",
+    97→    description:
+    98→      "Captain of the Straw Hat Pirates and one of the Four Emperors. Ate the Gomu Gomu no Mi (truly the Hito Hito no Mi, Model: Nika). Dreams of becoming King of the Pirates.",
+    99→  },
+   100→  {
+   101→    id: "zoro",
+   102→    name: "Roronoa Zoro",
+   103→    epithet: "Pirate Hunter",
+   104→    affiliation: "Straw Hat Pirates",
+   105→    bounty: 1_111_000_000,
+   106→    role: "Swordsman",
+   107→    firstSaga: "East Blue",
+   108→    description:
+   109→      "Master of the Three-Sword Style. Luffy's first recruit and right hand. Aims to become the world's greatest swordsman, surpassing Dracule Mihawk.",
+   110→  },
+   111→  {
+   112→    id: "nami",
+   113→    name: "Nami",
+   114→    epithet: "Cat Burglar",
+   115→    affiliation: "Straw Hat Pirates",
+   116→    bounty: 366_000_000,
+   117→    role: "Navigator",
+   118→    firstSaga: "East Blue",
+   119→    description:
+   120→      "Genius navigator who reads the weather like a language. Wields the Clima-Tact and dreams of mapping the entire world.",
+   121→  },
+   122→  {
+   123→    id: "usopp",
+   124→    name: "Usopp",
+   125→    epithet: "God Usopp",
+   126→    affiliation: "Straw Hat Pirates",
+   127→    bounty: 500_000_000,
+   128→    role: "Sniper",
+   129→    firstSaga: "East Blue",
+   130→    description:
+   131→      "Brave warrior of the sea and the crew's sharpshooter. His tall tales have an uncanny habit of coming true.",
+   132→  },
+   133→  {
+   134→    id: "sanji",
+   135→    name: "Vinsmoke Sanji",
+   136→    epithet: "Black Leg",
+   137→    affiliation: "Straw Hat Pirates",
+   138→    bounty: 1_032_000_000,
+   139→    role: "Cook",
+   140→    firstSaga: "East Blue",
+   141→    description:
+   142→      "Master chef and Black Leg stylist. Third son of the Vinsmoke family. Sworn never to let anyone starve.",
+   143→  },
+   144→  {
+   145→    id: "chopper",
+   146→    name: "Tony Tony Chopper",
+   147→    epithet: "Cotton Candy Lover",
+   148→    affiliation: "Straw Hat Pirates",
+   149→    bounty: 1000,
+   150→    devilFruit: "hito-hito",
+   151→    role: "Ship Doctor",
+   152→    firstSaga: "Drum Island",
+   153→    description:
+   154→      "A reindeer who ate the Hito Hito no Mi. A brilliant doctor and creator of the Rumble Ball. His low bounty is a running gag.",
+   155→  },
+   156→  {
+   157→    id: "robin",
+   158→    name: "Nico Robin",
+   159→    epithet: "Devil Child",
+   160→    affiliation: "Straw Hat Pirates",
+   161→    bounty: 930_000_000,
+   162→    devilFruit: "hana-hana",
+   163→    role: "Archaeologist",
+   164→    firstSaga: "Alabasta",
+   165→    description:
+   166→      "Last survivor of Ohara and the only person who can read the Poneglyphs. Seeks the True History of the Void Century.",
+   167→  },
+   168→  {
+   169→    id: "franky",
+   170→    name: "Cutty Flam (Franky)",
+   171→    epithet: "Iron Man",
+   172→    affiliation: "Straw Hat Pirates",
+   173→    bounty: 394_000_000,
+   174→    role: "Shipwright",
+   175→    firstSaga: "Water 7",
+   176→    description:
+   177→      "Cyborg carpenter who built the Thousand Sunny. Powered by Cola and fueled by SUPER enthusiasm.",
+   178→  },
+   179→  {
+   180→    id: "brook",
+   181→    name: "Brook",
+   182→    epithet: "Soul King",
+   183→    affiliation: "Straw Hat Pirates",
+   184→    bounty: 383_000_000,
+   185→    devilFruit: "yomi-yomi",
+   186→    role: "Musician",
+   187→    firstSaga: "Thriller Bark",
+   188→    description:
+   189→      "A skeleton revived by the Yomi Yomi no Mi, formerly of the Rumbar Pirates. Soul-infused swordsman and rockstar.",
+   190→  },
+   191→  {
+   192→    id: "jinbe",
+   193→    name: "Jinbe",
+   194→    epithet: "First Son of the Sea",
+   195→    affiliation: "Straw Hat Pirates",
+   196→    bounty: 1_100_000_000,
+   197→    role: "Helmsman",
+   198→    firstSaga: "Impel Down",
+   199→    description:
+   200→      "Whale-shark fishman and master of Fishman Karate. Former Warlord and captain of the Sun Pirates, now Luffy's trusted helmsman.",
+   201→  },
+   202→
+   203→  // --- Yonko (current) ---
+   204→  {
+   205→    id: "shanks",
+   206→    name: "Shanks",
+   207→    epithet: "Red-Haired",
+   208→    affiliation: "Yonko",
+   209→    bounty: 4_048_900_000,
+   210→    role: "Captain, Red Hair Pirates",
+   211→    firstSaga: "East Blue",
+   212→    description:
+   213→      "The Emperor who inspired Luffy to become a pirate. Gave Luffy the straw hat and saved him from the Lord of the Coast at the cost of his arm.",
+   214→  },
+   215→  {
+   216→    id: "blackbeard",
+   217→    name: "Marshall D. Teach",
+   218→    epithet: "Blackbeard",
+   219→    affiliation: "Yonko",
+   220→    bounty: 3_996_000_000,
+   221→    devilFruit: "yami-yami",
+   222→    role: "Captain, Blackbeard Pirates",
+   223→    firstSaga: "Jaya",
+   224→    description:
+   225→      "The only known person to wield two Devil Fruits — the Yami Yami no Mi and the stolen Gura Gura no Mi. Betrayed Whitebeard and delivered Ace to the Marines.",
+   226→  },
+   227→  {
+   228→    id: "buggy",
+   229→    name: "Buggy",
+   230→    epithet: "The Star Clown",
+   231→    affiliation: "Yonko",
+   232→    bounty: 3_189_000_000,
+   233→    devilFruit: "bara-bara",
+   234→    role: "Captain, Buggy's Delivery / Cross Guild",
+   235→    firstSaga: "East Blue",
+   236→    description:
+   237→      "Former apprentice on Roger's ship alongside Shanks. Ate the Bara Bara no Mi. Accidentally rose to Emperor status through the Cross Guild.",
+   238→  },
+   239→
+   240→  // --- Former Yonko ---
+   241→  {
+   242→    id: "kaido",
+   243→    name: "Kaido",
+   244→    epithet: "King of the Beasts",
+   245→    affiliation: "Former Yonko",
+   246→    bounty: 4_611_100_000,
+   247→    devilFruit: "uo-uo",
+   248→    role: "Captain, Beasts Pirates",
+   249→    firstSaga: "Wano",
+   250→    description:
+   251→      "The 'Strongest Creature in the World.' Ate the Uo Uo no Mi, Model: Seiryu. Ruled Wano with an iron fist until defeated by Luffy.",
+   252→  },
+   253→  {
+   254→    id: "bigmom",
+   255→    name: "Charlotte Linlin",
+   256→    epithet: "Big Mom",
+   257→    affiliation: "Former Yonko",
+   258→    bounty: 4_388_000_000,
+   259→    devilFruit: "soru-soru",
+   260→    role: "Captain, Big Mom Pirates",
+   261→    firstSaga: "Whole Cake Island",
+   262→    description:
+   263→      "Matriarch of Totto Land and mother of 85 children. Wielded the Soru Soru no Mi to manipulate souls. Defeated at Onigashima.",
+   264→  },
+   265→  {
+   266→    id: "whitebeard",
+   267→    name: "Edward Newgate",
+   268→    epithet: "Whitebeard",
+   269→    affiliation: "Former Yonko",
+   270→    bounty: 5_046_000_000,
+   271→    devilFruit: "gura-gura",
+   272→    role: "Captain, Whitebeard Pirates",
+   273→    firstSaga: "Marineford",
+   274→    description:
+   275→      "The 'Strongest Man in the World.' Wielder of the Gura Gura no Mi, capable of destroying the world. Died standing at Marineford.",
+   276→  },
+   277→
+   278→  // --- Warlords (former) ---
+   279→  {
+   280→    id: "mihawk",
+   281→    name: "Dracule Mihawk",
+   282→    epithet: "Hawk-Eyes",
+   283→    affiliation: "Warlord",
+   284→    bounty: 3_590_000_000,
+   285→    role: "Greatest Swordsman",
+   286→    firstSaga: "East Blue",
+   287→    description:
+   288→      "The world's greatest swordsman, wielding the black blade Yoru. Zoro's ultimate rival and former teacher during the timeskip.",
+   289→  },
+   290→  {
+   291→    id: "hancock",
+   292→    name: "Boa Hancock",
+   293→    epithet: "Pirate Empress",
+   294→    affiliation: "Warlord",
+   295→    bounty: 1_659_000_000,
+   296→    devilFruit: "mero-mero",
+   297→    role: "Empress of Amazon Lily",
+   298→    firstSaga: "Amazon Lily",
+   299→    description:
+   300→      "Captain of the Kuja Pirates. Wielder of the Mero Mero no Mi. Fell deeply in love with Luffy after he shielded her sisters' shame.",
+   301→  },
+   302→  {
+   303→    id: "crocodile",
+   304→    name: "Crocodile",
+   305→    epithet: "Sir",
+   306→    affiliation: "Warlord",
+   307→    bounty: 1_965_000_000,
+   308→    devilFruit: "suna-suna",
+   309→    role: "Former Baroque Works boss",
+   310→    firstSaga: "Alabasta",
+   311→    description:
+   312→      "Sand Logia user who sought the ancient weapon Pluton in Alabasta. Now co-leads the Cross Guild with Buggy and Mihawk.",
+   313→  },
+   314→  {
+   315→    id: "doflamingo",
+   316→    name: "Donquixote Doflamingo",
+   317→    epithet: "Heavenly Yaksha",
+   318→    affiliation: "Warlord",
+   319→    bounty: 340_000_000,
+   320→    devilFruit: "ito-ito",
+   321→    role: "Former King of Dressrosa (imprisoned)",
+   322→    firstSaga: "Jaya",
+   323→    description:
+   324→      "String-manipulating former Celestial Dragon who ruled Dressrosa from the shadows. Imprisoned in Impel Down after Luffy's victory.",
+   325→  },
+   326→  {
+   327→    id: "law",
+   328→    name: "Trafalgar D. Water Law",
+   329→    epithet: "Surgeon of Death",
+   330→    affiliation: "Worst Generation",
+   331→    bounty: 3_000_000_000,
+   332→    devilFruit: "ope-ope",
+   333→    role: "Captain, Heart Pirates",
+   334→    firstSaga: "Sabaody",
+   335→    description:
+   336→      "Wielder of the Ope Ope no Mi and former Warlord. Formed the Pirate Alliance with Luffy that toppled Doflamingo and Kaido.",
+   337→  },
+   338→
+   339→  // --- Marines ---
+   340→  {
+   341→    id: "garp",
+   342→    name: "Monkey D. Garp",
+   343→    epithet: "Garp the Fist",
+   344→    affiliation: "Marine",
+   345→    bounty: 0,
+   346→    role: "Vice Admiral, Marine Hero",
+   347→    firstSaga: "East Blue",
+   348→    description:
+   349→      "Legendary Marine hero who cornered Gol D. Roger. Luffy's grandfather and Ace's adoptive grandfather.",
+   350→  },
+   351→  {
+   352→    id: "akainu",
+   353→    name: "Sakazuki",
+   354→    epithet: "Akainu (Red Dog)",
+   355→    affiliation: "Marine",
+   356→    bounty: 0,
+   357→    devilFruit: "magu-magu",
+   358→    role: "Fleet Admiral",
+   359→    firstSaga: "Marineford",
+   360→    description:
+   361→      "Current Fleet Admiral and absolute-justice zealot. Killed Portgas D. Ace at Marineford, earning Luffy's eternal enmity.",
+   362→  },
+   363→  {
+   364→    id: "kizaru",
+   365→    name: "Borsalino",
+   366→    epithet: "Kizaru (Yellow Monkey)",
+   367→    affiliation: "Marine",
+   368→    bounty: 0,
+   369→    devilFruit: "pika-pika",
+   370→    role: "Admiral",
+   371→    firstSaga: "Sabaody",
+   372→    description:
+   373→      "Light-speed Logia user. Casually devastating, with a laid-back, mocking tone.",
+   374→  },
+   375→  {
+   376→    id: "aokiji",
+   377→    name: "Kuzan",
+   378→    epithet: "Aokiji (Blue Pheasant)",
+   379→    affiliation: "Marine",
+   380→    bounty: 0,
+   381→    devilFruit: "hie-hie",
+   382→    role: "Former Admiral",
+   383→    firstSaga: "Long Ring Long Land",
+   384→    description:
+   385→      "Ice Logia user and former Admiral. Lost the Fleet Admiral duel to Akainu and later affiliated with the Blackbeard Pirates.",
+   386→  },
+   387→  {
+   388→    id: "fujitora",
+   389→    name: "Issho",
+   390→    epithet: "Fujitora (Wisteria Tiger)",
+   391→    affiliation: "Marine",
+   392→    bounty: 0,
+   393→    devilFruit: "zushi-zushi",
+   394→    role: "Admiral",
+   395→    firstSaga: "Dressrosa",
+   396→    description:
+   397→      "Blind swordsman Admiral who controls gravity. Allied with Luffy to end Doflamingo's tyranny in Dressrosa.",
+   398→  },
+   399→
+   400→  // --- Revolutionary Army ---
+   401→  {
+   402→    id: "dragon",
+   403→    name: "Monkey D. Dragon",
+   404→    epithet: "The Revolutionary",
+   405→    affiliation: "Revolutionary Army",
+   406→    bounty: 0,
+   407→    role: "Supreme Commander",
+   408→    firstSaga: "Loguetown",
+   409→    description:
+   410→      "The 'World's Most Wanted Man' and leader of the Revolutionary Army. Luffy's father and Garp's son.",
+   411→  },
+   412→  {
+   413→    id: "sabo",
+   414→    name: "Sabo",
+   415→    epithet: "Flame Emperor",
+   416→    affiliation: "Revolutionary Army",
+   417→    bounty: 602_000_000,
+   418→    devilFruit: "mera-mera",
+   419→    role: "Chief of Staff",
+   420→    firstSaga: "Dressrosa",
+   421→    description:
+   422→      "Luffy's sworn brother. Inherited Ace's Mera Mera no Mi and now serves as the Revolutionary Army's chief of staff.",
+   423→  },
+   424→
+   425→  // --- Allies & key figures ---
+   426→  {
+   427→    id: "ace",
+   428→    name: "Portgas D. Ace",
+   429→    epithet: "Fire Fist",
+   430→    affiliation: "Royal / Ally",
+   431→    bounty: 550_000_000,
+   432→    devilFruit: "mera-mera",
+   433→    role: "Commander, Whitebeard 2nd Division",
+   434→    firstSaga: "Alabasta",
+   435→    description:
+   436→      "Luffy's sworn older brother and son of Gol D. Roger. Wielder of the Mera Mera no Mi. Died shielding Luffy from Akainu at Marineford.",
+   437→  },
+   438→  {
+   439→    id: "vivi",
+   440→    name: "Nefertari Vivi",
+   441→    epithet: "Princess",
+   442→    affiliation: "Royal / Ally",
+   443→    bounty: 0,
+   444→    role: "Princess of Alabasta",
+   445→    firstSaga: "Whisky Peak",
+   446→    description:
+   447→      "Beloved princess of Alabasta who infiltrated Baroque Works to save her kingdom. An eternal Straw Hat friend.",
+   448→  },
+   449→  {
+   450→    id: "kid",
+   451→    name: "Eustass Kid",
+   452→    epithet: "Captain",
+   453→    affiliation: "Worst Generation",
+   454→    bounty: 3_000_000_000,
+   455→    devilFruit: "jiki-jiki",
+   456→    role: "Captain, Kid Pirates",
+   457→    firstSaga: "Sabaody",
+   458→    description:
+   459→      "Magnetism-wielding Supernova. Allied with Luffy and Law at Wano to topple Kaido and Big Mom.",
+   460→  },
+   461→  {
+   462→    id: "yamato",
+   463→    name: "Yamato",
+   464→    epithet: "Oden",
+   465→    affiliation: "Royal / Ally",
+   466→    bounty: 0,
+   467→    devilFruit: "inu-okuchi",
+   468→    role: "Kaido's daughter",
+   469→    firstSaga: "Wano",
+   470→    description:
+   471→      "Kaido's daughter who idolizes Kozuki Oden. Ate the Inu Inu no Mi, Model: Okuchi no Makami. Freed Wano alongside Luffy.",
+   472→  },
+   473→];
+   474→
+   475→/* ------------------------------------------------------------------ */
+   476→/* DEVIL FRUITS                                                        */
+   477→/* ------------------------------------------------------------------ */
+   478→
+   479→export const devilFruits: DevilFruit[] = [
+   480→  {
+   481→    id: "gomu-gomu",
+   482→    name: "Gomu Gomu no Mi",
+   483→    romaji: "Gomu Gomu no Mi",
+   484→    english: "Gum-Gum Fruit",
+   485→    type: "Mythical Zoan",
+   486→    user: "luffy",
+   487→    description:
+   488→      "Long believed a Paramecia that turns the body to rubber. Revealed to be the Hito Hito no Mi, Model: Nika — the most ridiculous power in the world, awakening the Warrior of Liberation.",
+   489→  },
+   490→  {
+   491→    id: "mera-mera",
+   492→    name: "Mera Mera no Mi",
+   493→    romaji: "Mera Mera no Mi",
+   494→    english: "Flame-Flame Fruit",
+   495→    type: "Logia",
+   496→    user: "sabo",
+   497→    description:
+   498→      "Grants the power to become, create, and control fire. Once wielded by Portgas D. Ace, inherited by Sabo.",
+   499→  },
+   500→  {
+   501→    id: "suna-suna",
+   502→    name: "Suna Suna no Mi",
+   503→    romaji: "Suna Suna no Mi",
+   504→    english: "Sand-Sand Fruit",
+   505→    type: "Logia",
+   506→    user: "crocodile",
+   507→    description:
+   508→      "Turns the user into living sand. Can drain moisture from anything touched and conjure desert storms.",
+   509→  },
+   510→  {
+   511→    id: "gura-gura",
+   512→    name: "Gura Gura no Mi",
+   513→    romaji: "Gura Gura no Mi",
+   514→    english: "Tremor-Tremor Fruit",
+   515→    type: "Paramecia",
+   516→    user: "blackbeard",
+   517→    description:
+   518→      "Considered the strongest Paramecia. Lets the user create devastating vibrations capable of cracking the air and causing tsunamis. Wielded by Whitebeard, stolen by Blackbeard.",
+   519→  },
+   520→  {
+   521→    id: "yami-yami",
+   522→    name: "Yami Yami no Mi",
+   523→    romaji: "Yami Yami no Mi",
+   524→    english: "Dark-Dark Fruit",
+   525→    type: "Logia",
+   526→    user: "blackbeard",
+   527→    description:
+   528→      "A unique Logia of darkness that absorbs everything. Nullifies other Devil Fruit powers on contact and can extract fruits from the dead.",
+   529→  },
+   530→  {
+   531→    id: "hie-hie",
+   532→    name: "Hie Hie no Mi",
+   533→    romaji: "Hie Hie no Mi",
+   534→    english: "Ice-Ice Fruit",
+   535→    type: "Logia",
+   536→    user: "aokiji",
+   537→    description:
+   538→      "Grants mastery over ice, capable of freezing the ocean itself for a week. Wielded by former Admiral Aokiji.",
+   539→  },
+   540→  {
+   541→    id: "pika-pika",
+   542→    name: "Pika Pika no Mi",
+   543→    romaji: "Pika Pika no Mi",
+   544→    english: "Glint-Glint Fruit",
+   545→    type: "Logia",
+   546→    user: "kizaru",
+   547→    description:
+   548→      "Grants the power of light, allowing travel and attacks at light speed. Wielded by Admiral Kizaru.",
+   549→  },
+   550→  {
+   551→    id: "magu-magu",
+   552→    name: "Magu Magu no Mi",
+   553→    romaji: "Magu Magu no Mi",
+   554→    english: "Magma-Magma Fruit",
+   555→    type: "Logia",
+   556→    user: "akainu",
+   557→    description:
+   558→      "Turns the user into magma, naturally superior to fire. Fleet Admiral Akainu's overwhelming power.",
+   559→  },
+   560→  {
+   561→    id: "ito-ito",
+   562→    name: "Ito Ito no Mi",
+   563→    romaji: "Ito Ito no Mi",
+   564→    english: "String-String Fruit",
+   565→    type: "Paramecia",
+   566→    user: "doflamingo",
+   567→    description:
+   568→      "Produces near-invisible, razor-sharp strings usable for cutting, puppeteering people, and flight via 'Sky Road.'",
+   569→  },
+   570→  {
+   571→    id: "ope-ope",
+   572→    name: "Ope Ope no Mi",
+   573→    romaji: "Ope Ope no Mi",
+   574→    english: "Op-Op Fruit",
+   575→    type: "Paramecia",
+   576→    user: "law",
+   577→    description:
+   578→      "Creates a spherical 'ROOM' in which the user can slice, teleport, and surgically rearrange anything. Rumored to grant eternal youth at the cost of the user's life.",
+   579→  },
+   580→  {
+   581→    id: "soru-soru",
+   582→    name: "Soru Soru no Mi",
+   583→    romaji: "Soru Soru no Mi",
+   584→    english: "Soul-Soul Fruit",
+   585→    type: "Paramecia",
+   586→    user: "bigmom",
+   587→    description:
+   588→      "Allows the user to manipulate souls — extracting lifespans and implanting them into objects and creatures to create homies.",
+   589→  },
+   590→  {
+   591→    id: "hana-hana",
+   592→    name: "Hana Hana no Mi",
+   593→    romaji: "Hana Hana no Mi",
+   594→    english: "Flower-Flower Fruit",
+   595→    type: "Paramecia",
+   596→    user: "robin",
+   597→    description:
+   598→      "Lets the user sprout body parts like blooming flowers on any surface. Robin uses it for graceful, devastating techniques.",
+   599→  },
+   600→  {
+   601→    id: "yomi-yomi",
+   602→    name: "Yomi Yomi no Mi",
+   603→    romaji: "Yomi Yomi no Mi",
+   604→    english: "Revive-Revive Fruit",
+   605→    type: "Paramecia",
+   606→    user: "brook",
+   607→    description:
+   608→      "Grants a single resurrection. Brook's soul wandered back to his skeleton, giving him a second life and later soul-manipulation powers.",
+   609→  },
+   610→  {
+   611→    id: "nikyu-nikyu",
+   612→    name: "Nikyu Nikyu no Mi",
+   613→    romaji: "Nikyu Nikyu no Mi",
+   614→    english: "Paw-Paw Fruit",
+   615→    type: "Paramecia",
+   616→    user: "kuma",
+   617→    description:
+   618→      "Paws that repel anything — attacks, pain, fatigue, even people across the world. Wielded by Bartholomew Kuma.",
+   619→  },
+   620→  {
+   621→    id: "mero-mero",
+   622→    name: "Mero Mero no Mi",
+   623→    romaji: "Mero Mero no Mi",
+   624→    english: "Love-Love Fruit",
+   625→    type: "Paramecia",
+   626→    user: "hancock",
+   627→    description:
+   628→      "Petrifies anyone struck by the user's beauty or beams into stone. Wielded by the Pirate Empress Boa Hancock.",
+   629→  },
+   630→  {
+   631→    id: "bara-bara",
+   632→    name: "Bara Bara no Mi",
+   633→    romaji: "Bara Bara no Mi",
+   634→    english: "Chop-Chop Fruit",
+   635→    type: "Paramecia",
+   636→    user: "buggy",
+   637→    description:
+   638→      "Splits the body into floating pieces immune to slashing attacks. The first Devil Fruit shown in the series, wielded by Buggy.",
+   639→  },
+   640→  {
+   641→    id: "jiki-jiki",
+   642→    name: "Jiki Jiki no Mi",
+   643→    romaji: "Jiki Jiki no Mi",
+   644→    english: "Magnet-Magnet Fruit",
+   645→    type: "Paramecia",
+   646→    user: "kid",
+   647→    description:
+   648→      "Grants control over magnetism, allowing the user to repel and attract metal — even assign magnetic fields to people.",
+   649→  },
+   650→  {
+   651→    id: "zushi-zushi",
+   652→    name: "Zushi Zushi no Mi",
+   653→    romaji: "Zushi Zushi no Mi",
+   654→    english: "Press-Press Fruit",
+   655→    type: "Paramecia",
+   656→    user: "fujitora",
+   657→    description:
+   658→      "Grants the power to summon and control gravity, calling down meteors from the sky. Wielded by Admiral Fujitora.",
+   659→  },
+   660→  {
+   661→    id: "hito-hito",
+   662→    name: "Hito Hito no Mi",
+   663→    romaji: "Hito Hito no Mi",
+   664→    english: "Human-Human Fruit",
+   665→    type: "Zoan",
+   666→    user: "chopper",
+   667→    description:
+   668→      "A reindeer that gained human intelligence and form. Enhanced by Chopper's Rumble Ball to unlock seven transformations.",
+   669→  },
+   670→  {
+   671→    id: "uo-uo",
+   672→    name: "Uo Uo no Mi, Model: Seiryu",
+   673→    romaji: "Uo Uo no Mi, Model: Seiryu",
+   674→    english: "Fish-Fish Fruit, Model: Azure Dragon",
+   675→    type: "Mythical Zoan",
+   676→    user: "kaido",
+   677→    description:
+   678→      "Transforms the user into a colossal azure dragon, commanding flame clouds, weather, and overwhelming physical might.",
+   679→  },
+   680→  {
+   681→    id: "inu-okuchi",
+   682→    name: "Inu Inu no Mi, Model: Okuchi no Makami",
+   683→    romaji: "Inu Inu no Mi, Model: Okuchi no Makami",
+   684→    english: "Dog-Dog Fruit, Model: Okuchi-no-Makami",
+   685→    type: "Mythical Zoan",
+   686→    user: "yamato",
+   687→    description:
+   688→      "Transforms the user into the ancient wolf deity that guards Wano. Grants ice-manipulation and a divine canine form.",
+   689→  },
+   690→  {
+   691→    id: "moku-moku",
+   692→    name: "Moku Moku no Mi",
+   693→    romaji: "Moku Moku no Mi",
+   694→    english: "Plume-Plume Fruit",
+   695→    type: "Logia",
+   696→    user: "smoker",
+   697→    description:
+   698→      "Turns the user into smoke. The first Logia encountered, wielded by Captain Smoker of Loguetown.",
+   699→  },
+   700→  {
+   701→    id: "goro-goro",
+   702→    name: "Goro Goro no Mi",
+   703→    romaji: "Goro Goro no Mi",
+   704→    english: "Rumble-Rumble Fruit",
+   705→    type: "Logia",
+   706→    user: "enel",
+   707→    description:
+   708→      "Grants the power of lightning, moving at the speed of sound. Called one of the strongest Devil Fruits, wielded by the self-proclaimed god Enel.",
+   709→  },
+   710→  {
+   711→    id: "bari-bari",
+   712→    name: "Bari Bari no Mi",
+   713→    romaji: "Bari Bari no Mi",
+   714→    english: "Barrier-Barrier Fruit",
+   715→    type: "Paramecia",
+   716→    user: "bartolomeo",
+   717→    description:
+   718→      "Creates indestructible barriers of any shape. Wielded by the Luffy-obsessed 'Cannibal' Bartolomeo.",
+   719→  },
+   720→  {
+   721→    id: "kage-kage",
+   722→    name: "Kage Kage no Mi",
+   723→    romaji: "Kage Kage no Mi",
+   724→    english: "Shadow-Shadow Fruit",
+   725→    type: "Paramecia",
+   726→    user: "moria",
+   727→    description:
+   728→      "Steals and manipulates shadows, implanting them into corpses to create zombie armies. Wielded by Gecko Moria.",
+   729→  },
+   730→];
+   731→
+   732→/* ------------------------------------------------------------------ */
+   733→/* GRAND LINE ISLANDS                                                  */
+   734→/* ------------------------------------------------------------------ */
+   735→
+   736→export const islands: Island[] = [
+   737→  { id: "loguetown", name: "Loguetown", saga: "East Blue", x: 6, y: 62, description: "The town of beginning and end, where Roger was born and executed.", canonical: "Luffy nearly executed by Buggy; saved by a lightning strike.", log: "Last stop before the Grand Line." },
+   738→  { id: "reverse-mountain", name: "Reverse Mountain", saga: "East Blue", x: 12, y: 55, description: "The giant mountain whose currents flow up and into the Grand Line.", canonical: "The Straw Hats officially enter the Grand Line.", log: "Entry point to the Grand Line." },
+   739→  { id: "whisky-peak", name: "Whisky Peak", saga: "Whisky Peak", x: 18, y: 70, description: "A town of bounty hunters disguised as hospitable townsfolk.", canonical: "Zoro defeats 100 bounty hunters; Vivi joins the crew.", log: "Cactus Island." },
+   740→  { id: "little-garden", name: "Little Garden", saga: "Little Garden", x: 23, y: 58, description: "A prehistoric island where two giants duel eternally.", canonical: "The crew meets Dorry and Brogy.", log: "Log pose takes a full year to set." },
+   741→  { id: "drum", name: "Drum Island", saga: "Drum Island", x: 29, y: 72, description: "A snowy medical kingdom ruled by tyranny, now freed.", canonical: "Chopper joins; Wapol is defeated.", log: "Sakura Kingdom." },
+   742→  { id: "alabasta", name: "Alabasta", saga: "Alabasta", x: 35, y: 64, description: "A desert kingdom on the verge of civil war.", canonical: "Crocodile is toppled; Robin joins; Poneglyph of Pluton found.", log: "Sandora desert kingdom." },
+   743→  { id: "jaya", name: "Jaya", saga: "Jaya", x: 41, y: 68, description: "A lawless jungle island hiding the truth of Sky Island.", canonical: "Bellamy is one-shotted; Cricket reveals the Knock Up Stream.", log: "Mock Town." },
+   744→  { id: "skypiea", name: "Skypiea", saga: "Skypiea", x: 44, y: 30, description: "A sky island ruled by a false god.", canonical: "Enel defeated; the Golden Bell rings again.", log: "10,000 meters above the sea." },
+   745→  { id: "longring", name: "Long Ring Long Land", saga: "Long Ring Long Land", x: 50, y: 60, description: "An island of elongated animals and a fateful Davy Back Fight.", canonical: "Aokiji's first appearance tests the crew.", log: "Ten-day tides." },
+   746→  { id: "water-7", name: "Water 7", saga: "Water 7", x: 56, y: 55, description: "A city of canals and shipwrights sinking into the sea.", canonical: "Franky joins; the crew commissions the Thousand Sunny.", log: "The Galley-La shipyards." },
+   747→  { id: "enies-lobby", name: "Enies Lobby", saga: "Enies Lobby", x: 59, y: 48, description: "The World Government's island of justice.", canonical: "Robin is rescued; the Straw Hats declare war on the world.", log: "Gate of Justice." },
+   748→  { id: "thriller-bark", name: "Thriller Bark", saga: "Thriller Bark", x: 63, y: 66, description: "A colossal ghost ship and zombie island.", canonical: "Moria defeated; Brook joins; Zoro takes Luffy's pain.", log: "The Florian Triangle." },
+   749→  { id: "sabaody", name: "Sabaody Archipelago", saga: "Sabaody", x: 68, y: 54, description: "Mangrove islands where pirates gather before the New World.", canonical: "The crew is scattered by Kuma; Kizaru overwhelms the Supernovas.", log: "Coating for Fishman Island." },
+   750→  { id: "amazon-lily", name: "Amazon Lily", saga: "Amazon Lily", x: 71, y: 70, description: "The island of the Kuja, women-only warriors.", canonical: "Luffy befriends Hancock and breaks into Impel Down.", log: "Isle of Women." },
+   751→  { id: "impel-down", name: "Impel Down", saga: "Impel Down", x: 73, y: 44, description: "The underwater prison of the World Government.", canonical: "Luffy's desperate rescue of Ace; Jinbe and Crocodile freed.", log: "Six levels of hell." },
+   752→  { id: "marineford", name: "Marineford", saga: "Marineford", x: 75, y: 40, description: "Marine headquarters and site of the Paramount War.", canonical: "Ace and Whitebeard fall; the era shifts.", log: "The Great War." },
+   753→  { id: "fishman-island", name: "Fishman Island", saga: "Fishman Island", x: 80, y: 58, description: "An underwater kingdom at the seabed, gateway to the New World.", canonical: "Hody Jones defeated; Luffy claims the island; Jinbe pledges to join.", log: "10,000 meters below." },
+   754→  { id: "punk-hazard", name: "Punk Hazard", saga: "Punk Hazard", x: 84, y: 50, description: "A half-frozen, half-burning island of forbidden experiments.", canonical: "The Pirate Alliance is formed; Caesar Clown is captured.", log: "Former Vegapunk lab." },
+   755→  { id: "dressrosa", name: "Dressrosa", saga: "Dressrosa", x: 86, y: 64, description: "A kingdom of love, passion, and living toys.", canonical: "Doflamingo falls; Law's past revealed; Sabo inherits the Mera Mera.", log: "Flower country." },
+   756→  { id: "zou", name: "Zou", saga: "Zou", x: 88, y: 42, description: "A city on the back of a 1,000-year-old elephant.", canonical: "The Road Poneglyph; Jack's assault; Raizo is safe.", log: "The Mokomo Dukedom." },
+   757→  { id: "whole-cake", name: "Whole Cake Island", saga: "Whole Cake Island", x: 91, y: 68, description: "Big Mom's territory, a land made of sweets.", canonical: "Sanji's wedding crashed; Jinbe joins; Luffy vs. Katakuri.", log: "Totto Land." },
+   758→  { id: "wano", name: "Wano Country", saga: "Wano", x: 94, y: 50, description: "An isolated, industrialized samurai nation.", canonical: "Kaido and Big Mom fall; Luffy becomes an Emperor.", log: "Closed country, now open." },
+   759→  { id: "egghead", name: "Egghead", saga: "Egghead", x: 97, y: 58, description: "Vegapunk's futuristic laboratory island.", canonical: "Vegapunk's revelation broadcast; the world learns the truth.", log: "Island of the future." },
+   760→  { id: "laugh-tale", name: "Laugh Tale", saga: "Laugh Tale", x: 99, y: 30, description: "The final island, where the One Piece awaits.", canonical: "Roger's crew laughed at what they found. The end of the Grand Line.", log: "Only the Pirate King reaches here." },
+   761→];
+   762→
+   763→/* ------------------------------------------------------------------ */
+   764→/* BOUNTY PROGRESSION BY ARC                                          */
+   765→/* ------------------------------------------------------------------ */
+   766→
+   767→export const arcs = [
+   768→  "East Blue",
+   769→  "Alabasta",
+   770→  "Skypiea",
+   771→  "Enies Lobby",
+   772→  "Timeskip",
+   773→  "Dressrosa",
+   774→  "Whole Cake",
+   775→  "Wano",
+   776→];
+   777→
+   778→export const bountyProgression: BountySeries[] = [
+   779→  {
+   780→    characterId: "luffy",
+   781→    name: "Luffy",
+   782→    color: "#ef4444",
+   783→    points: [
+   784→      { arc: "East Blue", bounty: 30_000_000 },
+   785→      { arc: "Alabasta", bounty: 100_000_000 },
+   786→      { arc: "Skypiea", bounty: 100_000_000 },
+   787→      { arc: "Enies Lobby", bounty: 300_000_000 },
+   788→      { arc: "Timeskip", bounty: 400_000_000 },
+   789→      { arc: "Dressrosa", bounty: 500_000_000 },
+   790→      { arc: "Whole Cake", bounty: 1_500_000_000 },
+   791→      { arc: "Wano", bounty: 3_000_000_000 },
+   792→    ],
+   793→  },
+   794→  {
+   795→    characterId: "zoro",
+   796→    name: "Zoro",
+   797→    color: "#10b981",
+   798→    points: [
+   799→      { arc: "East Blue", bounty: 60_000_000 },
+   800→      { arc: "Alabasta", bounty: 120_000_000 },
+   801→      { arc: "Skypiea", bounty: 120_000_000 },
+   802→      { arc: "Enies Lobby", bounty: 120_000_000 },
+   803→      { arc: "Timeskip", bounty: 320_000_000 },
+   804→      { arc: "Dressrosa", bounty: 320_000_000 },
+   805→      { arc: "Whole Cake", bounty: 320_000_000 },
+   806→      { arc: "Wano", bounty: 1_111_000_000 },
+   807→    ],
+   808→  },
+   809→  {
+   810→    characterId: "sanji",
+   811→    name: "Sanji",
+   812→    color: "#f59e0b",
+   813→    points: [
+   814→      { arc: "East Blue", bounty: 0 },
+   815→      { arc: "Alabasta", bounty: 0 },
+   816→      { arc: "Skypiea", bounty: 0 },
+   817→      { arc: "Enies Lobby", bounty: 77_000_000 },
+   818→      { arc: "Timeskip", bounty: 177_000_000 },
+   819→      { arc: "Dressrosa", bounty: 177_000_000 },
+   820→      { arc: "Whole Cake", bounty: 330_000_000 },
+   821→      { arc: "Wano", bounty: 1_032_000_000 },
+   822→    ],
+   823→  },
+   824→  {
+   825→    characterId: "robin",
+   826→    name: "Robin",
+   827→    color: "#8b5cf6",
+   828→    points: [
+   829→      { arc: "East Blue", bounty: 0 },
+   830→      { arc: "Alabasta", bounty: 79_000_000 },
+   831→      { arc: "Skypiea", bounty: 79_000_000 },
+   832→      { arc: "Enies Lobby", bounty: 80_000_000 },
+   833→      { arc: "Timeskip", bounty: 80_000_000 },
+   834→      { arc: "Dressrosa", bounty: 130_000_000 },
+   835→      { arc: "Whole Cake", bounty: 130_000_000 },
+   836→      { arc: "Wano", bounty: 930_000_000 },
+   837→    ],
+   838→  },
+   839→  {
+   840→    characterId: "jinbe",
+   841→    name: "Jinbe",
+   842→    color: "#06b6d4",
+   843→    points: [
+   844→      { arc: "East Blue", bounty: 250_000_000 },
+   845→      { arc: "Alabasta", bounty: 250_000_000 },
+   846→      { arc: "Skypiea", bounty: 250_000_000 },
+   847→      { arc: "Enies Lobby", bounty: 250_000_000 },
+   848→      { arc: "Timeskip", bounty: 438_000_000 },
+   849→      { arc: "Dressrosa", bounty: 438_000_000 },
+   850→      { arc: "Whole Cake", bounty: 438_000_000 },
+   851→      { arc: "Wano", bounty: 1_100_000_000 },
+   852→    ],
+   853→  },
+   854→  {
+   855→    characterId: "usopp",
+   856→    name: "Usopp",
+   857→    color: "#eab308",
+   858→    points: [
+   859→      { arc: "East Blue", bounty: 0 },
+   860→      { arc: "Alabasta", bounty: 0 },
+   861→      { arc: "Skypiea", bounty: 0 },
+   862→      { arc: "Enies Lobby", bounty: 30_000_000 },
+   863→      { arc: "Timeskip", bounty: 30_000_000 },
+   864→      { arc: "Dressrosa", bounty: 500_000_000 },
+   865→      { arc: "Whole Cake", bounty: 200_000_000 },
+   866→      { arc: "Wano", bounty: 500_000_000 },
+   867→    ],
+   868→  },
+   869→];
+   870→
+   871→/* ------------------------------------------------------------------ */
+   872→/* CHARACTER RELATIONSHIP NETWORK                                     */
+   873→/* ------------------------------------------------------------------ */
+   874→
+   875→export const networkNodes: NetworkNode[] = [
+   876→  { id: "luffy", label: "Luffy", group: "Straw Hat Pirates", bounty: 3_000_000_000 },
+   877→  { id: "zoro", label: "Zoro", group: "Straw Hat Pirates", bounty: 1_111_000_000 },
+   878→  { id: "nami", label: "Nami", group: "Straw Hat Pirates", bounty: 366_000_000 },
+   879→  { id: "usopp", label: "Usopp", group: "Straw Hat Pirates", bounty: 500_000_000 },
+   880→  { id: "sanji", label: "Sanji", group: "Straw Hat Pirates", bounty: 1_032_000_000 },
+   881→  { id: "chopper", label: "Chopper", group: "Straw Hat Pirates", bounty: 1000 },
+   882→  { id: "robin", label: "Robin", group: "Straw Hat Pirates", bounty: 930_000_000 },
+   883→  { id: "franky", label: "Franky", group: "Straw Hat Pirates", bounty: 394_000_000 },
+   884→  { id: "brook", label: "Brook", group: "Straw Hat Pirates", bounty: 383_000_000 },
+   885→  { id: "jinbe", label: "Jinbe", group: "Straw Hat Pirates", bounty: 1_100_000_000 },
+   886→
+   887→  { id: "ace", label: "Ace", group: "Royal / Ally", bounty: 550_000_000 },
+   888→  { id: "sabo", label: "Sabo", group: "Revolutionary Army", bounty: 602_000_000 },
+   889→  { id: "dragon", label: "Dragon", group: "Revolutionary Army", bounty: 0 },
+   890→  { id: "garp", label: "Garp", group: "Marine", bounty: 0 },
+   891→  { id: "shanks", label: "Shanks", group: "Yonko", bounty: 4_048_900_000 },
+   892→
+   893→  { id: "whitebeard", label: "Whitebeard", group: "Former Yonko", bounty: 5_046_000_000 },
+   894→  { id: "blackbeard", label: "Blackbeard", group: "Yonko", bounty: 3_996_000_000 },
+   895→  { id: "kaido", label: "Kaido", group: "Former Yonko", bounty: 4_611_100_000 },
+   896→  { id: "bigmom", label: "Big Mom", group: "Former Yonko", bounty: 4_388_000_000 },
+   897→
+   898→  { id: "mihawk", label: "Mihawk", group: "Warlord", bounty: 3_590_000_000 },
+   899→  { id: "hancock", label: "Hancock", group: "Warlord", bounty: 1_659_000_000 },
+   900→  { id: "crocodile", label: "Crocodile", group: "Warlord", bounty: 1_965_000_000 },
+   901→  { id: "doflamingo", label: "Doflamingo", group: "Warlord", bounty: 340_000_000 },
+   902→  { id: "law", label: "Law", group: "Worst Generation", bounty: 3_000_000_000 },
+   903→  { id: "kid", label: "Kid", group: "Worst Generation", bounty: 3_000_000_000 },
+   904→
+   905→  { id: "akainu", label: "Akainu", group: "Marine", bounty: 0 },
+   906→  { id: "kizaru", label: "Kizaru", group: "Marine", bounty: 0 },
+   907→  { id: "fujitora", label: "Fujitora", group: "Marine", bounty: 0 },
+   908→  { id: "vivi", label: "Vivi", group: "Royal / Ally", bounty: 0 },
+   909→  { id: "yamato", label: "Yamato", group: "Royal / Ally", bounty: 0 },
+   910→  { id: "buggy", label: "Buggy", group: "Yonko", bounty: 3_189_000_000 },
+   911→];
+   912→
+   913→export const networkEdges: NetworkEdge[] = [
+   914→  // Luffy's crew
+   915→  { source: "luffy", target: "zoro", relation: "crew" },
+   916→  { source: "luffy", target: "nami", relation: "crew" },
+   917→  { source: "luffy", target: "usopp", relation: "crew" },
+   918→  { source: "luffy", target: "sanji", relation: "crew" },
+   919→  { source: "luffy", target: "chopper", relation: "crew" },
+   920→  { source: "luffy", target: "robin", relation: "crew" },
+   921→  { source: "luffy", target: "franky", relation: "crew" },
+   922→  { source: "luffy", target: "brook", relation: "crew" },
+   923→  { source: "luffy", target: "jinbe", relation: "crew" },
+   924→
+   925→  // Brothers & family
+   926→  { source: "luffy", target: "ace", relation: "family" },
+   927→  { source: "luffy", target: "sabo", relation: "family" },
+   928→  { source: "ace", target: "sabo", relation: "family" },
+   929→  { source: "luffy", target: "dragon", relation: "family" },
+   930→  { source: "luffy", target: "garp", relation: "family" },
+   931→  { source: "dragon", target: "garp", relation: "family" },
+   932→  { source: "sabo", target: "dragon", relation: "crew" },
+   933→
+   934→  // Mentor & allies
+   935→  { source: "luffy", target: "shanks", relation: "mentor" },
+   936→  { source: "luffy", target: "vivi", relation: "alliance" },
+   937→  { source: "luffy", target: "law", relation: "alliance" },
+   938→  { source: "luffy", target: "kid", relation: "alliance" },
+   939→  { source: "luffy", target: "hancock", relation: "love" },
+   940→  { source: "luffy", target: "yamato", relation: "alliance" },
+   941→
+   942→  // Rivalries
+   943→  { source: "zoro", target: "mihawk", relation: "rival" },
+   944→  { source: "luffy", target: "buggy", relation: "rival" },
+   945→
+   946→  // Antagonistic / enemy
+   947→  { source: "luffy", target: "blackbeard", relation: "enemy" },
+   948→  { source: "luffy", target: "kaido", relation: "enemy" },
+   949→  { source: "luffy", target: "bigmom", relation: "enemy" },
+   950→  { source: "luffy", target: "doflamingo", relation: "enemy" },
+   951→  { source: "luffy", target: "crocodile", relation: "enemy" },
+   952→  { source: "luffy", target: "akainu", relation: "enemy" },
+   953→  { source: "ace", target: "akainu", relation: "enemy" },
+   954→  { source: "ace", target: "blackbeard", relation: "enemy" },
+   955→  { source: "whitebeard", target: "blackbeard", relation: "enemy" },
+   956→  { source: "ace", target: "whitebeard", relation: "family" },
+   957→  { source: "whitebeard", target: "akainu", relation: "enemy" },
+   958→
+   959→  // Marines
+   960→  { source: "garp", target: "akainu", relation: "crew" },
+   961→  { source: "akainu", target: "kizaru", relation: "crew" },
+   962→  { source: "akainu", target: "fujitora", relation: "crew" },
+   963→  { source: "luffy", target: "fujitora", relation: "alliance" },
+   964→
+   965→  // Warlord cluster
+   966→  { source: "crocodile", target: "mihawk", relation: "alliance" },
+   967→  { source: "crocodile", target: "buggy", relation: "alliance" },
+   968→  { source: "mihawk", target: "buggy", relation: "alliance" },
+   969→];
+   970→
+   971→/* ------------------------------------------------------------------ */
+   972→/* HELPERS                                                             */
+   973→/* ------------------------------------------------------------------ */
+   974→
+   975→export function formatBounty(bounty: number): string {
+   976→  if (bounty === 0) return "—";
+   977→  if (bounty >= 1_000_000_000) {
+   978→    const v = bounty / 1_000_000_000;
+   979→    return `${v % 1 === 0 ? v.toFixed(0) : v.toFixed(2)}B`;
+   980→  }
+   981→  if (bounty >= 1_000_000) return `${(bounty / 1_000_000).toFixed(0)}M`;
+   982→  return bounty.toLocaleString();
+   983→}
+   984→
+   985→export function getCharacter(id: string): Character | undefined {
+   986→  return characters.find((c) => c.id === id);
+   987→}
+   988→
+   989→export function getDevilFruit(id: string): DevilFruit | undefined {
+   990→  return devilFruits.find((d) => d.id === id);
+   991→}
+   992→
+   993→export const affiliationColors: Record<Affiliation, string> = {
+   994→  "Straw Hat Pirates": "#ef4444",
+   995→  Yonko: "#a855f7",
+   996→  "Former Yonko": "#7c3aed",
+   997→  Warlord: "#f59e0b",
+   998→  Marine: "#0ea5e9",
+   999→  "Revolutionary Army": "#10b981",
+  1000→  "Worst Generation": "#ec4899",
+  1001→  "Royal / Ally": "#14b8a6",
+  1002→  Antagonist: "#dc2626",
+  1003→};
+  1004→

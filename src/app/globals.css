@@ -1,0 +1,264 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --font-display: var(--font-cinzel);
+  --font-pirata: var(--font-pirata-one);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-gold: var(--gold);
+  --color-ocean: var(--ocean);
+  --color-parchment: var(--parchment);
+  --color-crimson: var(--crimson);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+/* ---------------------------------------------------------------- */
+/* One Piece World — Oceanic / Parchment theme                      */
+/* Light = sunlit parchment & sea; Dark = moonlit deep ocean        */
+/* ---------------------------------------------------------------- */
+:root {
+  --radius: 0.75rem;
+
+  /* Brand tokens */
+  --gold: #d4a017;
+  --ocean: #0e7490;
+  --parchment: #f4e4bc;
+  --crimson: #b91c1c;
+
+  --background: #f7f1e3;
+  --foreground: #2a1a10;
+  --card: #fffdf5;
+  --card-foreground: #2a1a10;
+  --popover: #fffdf5;
+  --popover-foreground: #2a1a10;
+  --primary: #b8860b;
+  --primary-foreground: #fffaf0;
+  --secondary: #efe2c4;
+  --secondary-foreground: #2a1a10;
+  --muted: #efe2c4;
+  --muted-foreground: #6b5a44;
+  --accent: #0e7490;
+  --accent-foreground: #f0fdfa;
+  --destructive: #b91c1c;
+  --border: #d9c9a3;
+  --input: #d9c9a3;
+  --ring: #b8860b;
+  --chart-1: #b91c1c;
+  --chart-2: #0e7490;
+  --chart-3: #b8860b;
+  --chart-4: #047857;
+  --chart-5: #7c3aed;
+  --sidebar: #fffdf5;
+  --sidebar-foreground: #2a1a10;
+  --sidebar-primary: #b8860b;
+  --sidebar-primary-foreground: #fffaf0;
+  --sidebar-accent: #efe2c4;
+  --sidebar-accent-foreground: #2a1a10;
+  --sidebar-border: #d9c9a3;
+  --sidebar-ring: #b8860b;
+}
+
+.dark {
+  --gold: #f4c430;
+  --ocean: #22d3ee;
+  --parchment: #3b2f1e;
+  --crimson: #ef4444;
+
+  --background: #08131f;
+  --foreground: #e8f4f8;
+  --card: #0f2233;
+  --card-foreground: #e8f4f8;
+  --popover: #0f2233;
+  --popover-foreground: #e8f4f8;
+  --primary: #f4c430;
+  --primary-foreground: #1a1208;
+  --secondary: #15324a;
+  --secondary-foreground: #e8f4f8;
+  --muted: #15324a;
+  --muted-foreground: #93c5d8;
+  --accent: #22d3ee;
+  --accent-foreground: #06121f;
+  --destructive: #ef4444;
+  --border: rgba(148, 197, 216, 0.18);
+  --input: rgba(148, 197, 216, 0.22);
+  --ring: #f4c430;
+  --chart-1: #ef4444;
+  --chart-2: #22d3ee;
+  --chart-3: #f4c430;
+  --chart-4: #34d399;
+  --chart-5: #a78bfa;
+  --sidebar: #0f2233;
+  --sidebar-foreground: #e8f4f8;
+  --sidebar-primary: #f4c430;
+  --sidebar-primary-foreground: #1a1208;
+  --sidebar-accent: #15324a;
+  --sidebar-accent-foreground: #e8f4f8;
+  --sidebar-border: rgba(148, 197, 216, 0.18);
+  --sidebar-ring: #f4c430;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+    background-image:
+      radial-gradient(circle at 12% 18%, rgba(212, 160, 23, 0.07), transparent 40%),
+      radial-gradient(circle at 88% 82%, rgba(14, 116, 144, 0.08), transparent 42%);
+    background-attachment: fixed;
+  }
+  .dark body {
+    background-image:
+      radial-gradient(circle at 12% 18%, rgba(244, 196, 48, 0.06), transparent 42%),
+      radial-gradient(circle at 88% 82%, rgba(34, 211, 238, 0.08), transparent 45%);
+  }
+}
+
+/* ---------------------------------------------------------------- */
+/* Custom utilities & textures                                       */
+/* ---------------------------------------------------------------- */
+@layer utilities {
+  .font-display {
+    font-family: var(--font-cinzel), serif;
+  }
+  .font-pirata {
+    font-family: var(--font-pirata-one), "Times New Roman", serif;
+  }
+
+  /* Parchment paper texture for cards & posters */
+  .parchment {
+    background-color: var(--parchment);
+    background-image:
+      radial-gradient(circle at 20% 30%, rgba(120, 80, 30, 0.10), transparent 35%),
+      radial-gradient(circle at 80% 70%, rgba(120, 80, 30, 0.08), transparent 38%),
+      radial-gradient(circle at 50% 90%, rgba(90, 60, 20, 0.07), transparent 40%);
+    color: #2a1a10;
+  }
+  .dark .parchment {
+    background-color: #2a2014;
+    background-image:
+      radial-gradient(circle at 20% 30%, rgba(244, 196, 48, 0.06), transparent 35%),
+      radial-gradient(circle at 80% 70%, rgba(244, 196, 48, 0.05), transparent 38%);
+    color: #f0e6cf;
+  }
+
+  /* Wanted poster weathered edge */
+  .wanted-edge {
+    box-shadow:
+      0 0 0 2px rgba(120, 80, 30, 0.35),
+      0 10px 30px -10px rgba(0, 0, 0, 0.5);
+  }
+
+  /* Gold gradient text */
+  .text-gold-gradient {
+    background: linear-gradient(180deg, #f6d365 0%, #d4a017 55%, #9a6b07 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  /* Ocean shimmer text */
+  .text-ocean-gradient {
+    background: linear-gradient(180deg, #22d3ee 0%, #0e7490 60%, #155e75 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  /* Section card with subtle inner border */
+  .section-card {
+    @apply rounded-2xl border bg-card/80 backdrop-blur-sm;
+  }
+
+  /* Custom slim scrollbar for long lists */
+  .op-scroll {
+    scrollbar-width: thin;
+    scrollbar-color: var(--gold) transparent;
+  }
+  .op-scroll::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  .op-scroll::-webkit-scrollbar-thumb {
+    background: linear-gradient(var(--gold), var(--ocean));
+    border-radius: 999px;
+  }
+  .op-scroll::-webkit-scrollbar-track {
+    background: transparent;
+  }
+}
+
+/* ---------------------------------------------------------------- */
+/* Keyframe animations                                               */
+/* ---------------------------------------------------------------- */
+@keyframes op-wave {
+  0% { transform: translateX(0) translateZ(0); }
+  100% { transform: translateX(-50%) translateZ(0); }
+}
+@keyframes op-bob {
+  0%, 100% { transform: translateY(0) rotate(-2deg); }
+  50% { transform: translateY(-6px) rotate(2deg); }
+}
+@keyframes op-spin-slow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+@keyframes op-shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+@keyframes op-pulse-ring {
+  0% { transform: scale(0.6); opacity: 0.7; }
+  100% { transform: scale(2.4); opacity: 0; }
+}
+
+.animate-op-bob { animation: op-bob 3s ease-in-out infinite; }
+.animate-op-spin-slow { animation: op-spin-slow 8s linear infinite; }
+.animate-op-wave { animation: op-wave 18s linear infinite; }
+
+/* Reduced motion respect */
+@media (prefers-reduced-motion: reduce) {
+  .animate-op-bob,
+  .animate-op-spin-slow,
+  .animate-op-wave {
+    animation: none !important;
+  }
+}
